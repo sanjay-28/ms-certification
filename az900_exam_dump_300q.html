@@ -1,0 +1,555 @@
+
+<h2 class="sr-only">AZ-900 Microsoft Azure Fundamentals — 300 Question Study Dump with search, filter, and quiz mode</h2>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.header{padding:1.5rem 0 1rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1rem}
+.title{font-size:20px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:var(--color-text-secondary)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem;align-items:center}
+.controls input{flex:1;min-width:180px;font-size:13px;padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.controls select{font-size:13px;padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 14px;font-size:13px;color:var(--color-text-secondary)}
+.stat b{color:var(--color-text-primary);font-weight:500}
+.qa-list{display:flex;flex-direction:column;gap:6px}
+.qa-item{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden}
+.qa-q{padding:10px 14px;cursor:pointer;font-size:13.5px;font-weight:500;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.qa-q:hover{background:var(--color-background-secondary)}
+.qa-num{color:var(--color-text-tertiary);font-size:12px;min-width:32px;padding-top:2px}
+.qa-toggle{margin-left:auto;font-size:11px;color:var(--color-text-tertiary);padding-top:2px;white-space:nowrap}
+.qa-a{padding:8px 14px 12px 56px;font-size:13px;color:var(--color-text-secondary);line-height:1.6;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);margin-right:4px;margin-bottom:4px}
+.t-cloud{background:#E6F1FB;color:#0C447C}
+.t-arch{background:#EEEDFE;color:#3C3489}
+.t-security{background:#EAF3DE;color:#27500A}
+.t-pricing{background:#FAEEDA;color:#633806}
+.t-mgmt{background:#E1F5EE;color:#085041}
+.t-compute{background:#FCEBEB;color:#791F1F}
+.t-network{background:#FBEAF0;color:#72243E}
+.t-storage{background:#FAECE7;color:#712B13}
+.pager{display:flex;gap:6px;align-items:center;margin-top:1rem;flex-wrap:wrap}
+.pager button{font-size:12px;padding:4px 10px}
+.pager span{font-size:12px;color:var(--color-text-secondary)}
+.hidden{display:none}
+@media(prefers-color-scheme:dark){.t-cloud{background:#042C53;color:#B5D4F4}.t-arch{background:#26215C;color:#CECBF6}.t-security{background:#173404;color:#C0DD97}.t-pricing{background:#412402;color:#FAC775}.t-mgmt{background:#04342C;color:#9FE1CB}.t-compute{background:#501313;color:#F7C1C1}.t-network{background:#4B1528;color:#F4C0D1}.t-storage{background:#4A1B0C;color:#F5C4B3}}
+</style>
+
+<div class="header">
+  <div class="title">AZ-900 Azure Fundamentals — 300 Q&amp;A Study Dump</div>
+  <div class="subtitle">Microsoft Azure Fundamentals exam preparation · All exam domains covered</div>
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search questions or answers…" oninput="render()">
+  <select id="filter" onchange="render()">
+    <option value="">All Domains</option>
+    <option value="cloud">Cloud Concepts</option>
+    <option value="arch">Architecture &amp; Services</option>
+    <option value="compute">Compute</option>
+    <option value="network">Networking</option>
+    <option value="storage">Storage</option>
+    <option value="security">Security &amp; Identity</option>
+    <option value="mgmt">Management &amp; Governance</option>
+    <option value="pricing">Pricing &amp; Billing</option>
+  </select>
+</div>
+
+<div class="stats">
+  <div class="stat">Total: <b id="st-total">300</b></div>
+  <div class="stat">Showing: <b id="st-show">300</b></div>
+  <div class="stat">Page: <b id="st-page">1 / 10</b></div>
+</div>
+
+<div class="qa-list" id="list"></div>
+
+<div class="pager">
+  <button onclick="pg(-1)">← Prev</button>
+  <span id="pg-info"></span>
+  <button onclick="pg(1)">Next →</button>
+  <button onclick="expandAll()">Expand All</button>
+  <button onclick="collapseAll()">Collapse All</button>
+</div>
+
+<script>
+const QA=[
+["What is cloud computing?","Cloud computing is the delivery of computing services—including servers, storage, databases, networking, software, analytics, and intelligence—over the internet (the cloud) to offer faster innovation, flexible resources, and economies of scale.","cloud"],
+["What are the three main cloud service models?","Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS).","cloud"],
+["What is IaaS?","IaaS provides virtualized computing infrastructure over the internet. You manage the OS, middleware, runtime, and applications; the provider manages servers, storage, and networking.","cloud"],
+["What is PaaS?","PaaS provides a platform allowing customers to develop, run, and manage applications without managing the underlying infrastructure.","cloud"],
+["What is SaaS?","SaaS delivers software applications over the internet on a subscription basis. The provider manages everything; users just use the software.","cloud"],
+["What are the three main cloud deployment models?","Public cloud, Private cloud, and Hybrid cloud.","cloud"],
+["What is a public cloud?","A public cloud is owned and operated by a third-party cloud service provider, delivering computing resources such as servers and storage over the internet.","cloud"],
+["What is a private cloud?","A private cloud is cloud computing resources used exclusively by a single business or organization, either on-site or hosted by a third party.","cloud"],
+["What is a hybrid cloud?","A hybrid cloud combines public and private clouds, allowing data and applications to be shared between them.","cloud"],
+["What does 'high availability' mean in Azure?","High availability ensures services remain available with minimal downtime, often backed by SLAs guaranteeing uptime percentages like 99.9% or 99.99%.","cloud"],
+["What is scalability in cloud computing?","Scalability is the ability to increase or decrease IT resources as needed to meet changing demand.","cloud"],
+["What is elasticity in cloud computing?","Elasticity is the ability to automatically scale resources up or down rapidly in response to demand.","cloud"],
+["What is agility in cloud computing?","Agility is the ability to rapidly develop, test, and deploy applications in cloud environments.","cloud"],
+["What is fault tolerance in cloud computing?","Fault tolerance is the ability of a system to continue operating properly in the event of the failure of one or more components.","cloud"],
+["What is disaster recovery in cloud computing?","Disaster recovery refers to the policies and procedures that enable recovery of vital technology infrastructure and systems following a disaster.","cloud"],
+["What is the shared responsibility model?","The shared responsibility model divides security responsibilities between the cloud provider (physical, network, hypervisor) and the customer (data, identity, applications, OS in IaaS).","cloud"],
+["What is the CapEx vs OpEx distinction in cloud?","CapEx (capital expenditure) is upfront spending on physical infrastructure. OpEx (operational expenditure) is ongoing spending for services. Cloud shifts costs from CapEx to OpEx.","cloud"],
+["What is the consumption-based model?","You only pay for the resources you use; there are no upfront costs and you can stop paying when you no longer use a resource.","cloud"],
+["What does 'reliability' mean in Azure?","Reliability means a system performs its intended function correctly and consistently, even when things go wrong.","cloud"],
+["What is predictability in cloud services?","Predictability refers to confidence in performance and cost, knowing resources will behave as expected and costs can be forecasted.","cloud"],
+["What is Microsoft Azure?","Microsoft Azure is a public cloud computing platform with solutions including IaaS, PaaS, and SaaS for services such as analytics, virtual computing, storage, networking, and more.","arch"],
+["What is an Azure Region?","A geographic area containing one or more Azure data centers networked together with a low-latency network.","arch"],
+["What is an Azure Availability Zone?","Physically separate data centers within a single Azure region, each with independent power, cooling, and networking for high availability.","arch"],
+["What is an Azure Region Pair?","Each Azure region is paired with another region within the same geography, at least 300 miles apart, for disaster recovery.","arch"],
+["What is an Azure Geography?","A discrete market, typically containing two or more regions, that preserves data residency and compliance boundaries.","arch"],
+["What is the Azure Global Infrastructure?","Azure's global infrastructure consists of 60+ regions, 140+ countries, and multiple availability zones to provide reliable, scalable global cloud services.","arch"],
+["What is an Azure Resource?","Any manageable item available through Azure — VMs, storage accounts, databases, virtual networks, etc.","arch"],
+["What is an Azure Resource Group?","A container that holds related Azure resources for an Azure solution. All resources in a group share the same lifecycle.","arch"],
+["What is an Azure Subscription?","A logical container used to provision resources in Azure. It contains resource groups and is associated with billing.","arch"],
+["What is a Management Group in Azure?","A container that helps manage access, policy, and compliance across multiple Azure subscriptions.","arch"],
+["What is the Azure Resource Manager (ARM)?","ARM is the deployment and management service for Azure. It provides a consistent management layer for creating, updating, and deleting resources.","arch"],
+["What is an ARM template?","A JSON file that defines the infrastructure and configuration of an Azure solution declaratively.","arch"],
+["What is Azure Bicep?","A domain-specific language (DSL) that simplifies authoring ARM templates using cleaner syntax.","arch"],
+["What is Azure Arc?","Azure Arc extends Azure management capabilities to on-premises, multi-cloud, and edge environments.","arch"],
+["What is the Azure portal?","A web-based, unified console that provides an alternative to command-line tools for managing Azure resources.","arch"],
+["What is Azure Cloud Shell?","An interactive, browser-accessible shell for managing Azure resources using either Bash or PowerShell.","arch"],
+["What is the Azure CLI?","A cross-platform command-line tool to manage Azure resources from the command line.","arch"],
+["What is Azure PowerShell?","A module for Windows PowerShell and PowerShell Core that provides cmdlets to manage Azure resources.","arch"],
+["What is Azure Virtual Machine?","An IaaS offering that provides on-demand, scalable computing resources. You control the operating system and installed software.","compute"],
+["What is an Azure VM Scale Set?","A compute resource you can use to deploy and manage a set of identical VMs that automatically scale in or out.","compute"],
+["What is Azure App Service?","A fully managed PaaS for building, deploying, and scaling web apps. Supports .NET, Java, Node.js, Python, PHP, and more.","compute"],
+["What is Azure Functions?","A serverless compute service that lets you run event-triggered code without provisioning or managing infrastructure.","compute"],
+["What is Azure Container Instances (ACI)?","A service that enables running Docker containers on-demand in a managed, serverless Azure environment.","compute"],
+["What is Azure Kubernetes Service (AKS)?","A managed Kubernetes service that simplifies deploying, managing, and scaling containerized applications.","compute"],
+["What is a container in Azure?","A lightweight, portable software package that includes everything needed to run a piece of software, including code, runtime, libraries, and settings.","compute"],
+["What is serverless computing?","A cloud execution model where the provider dynamically manages allocation of resources; you only pay for resources actually used.","compute"],
+["What is Azure Virtual Desktop?","A desktop and app virtualization service that runs on Azure, enabling users to access a full Windows desktop from anywhere.","compute"],
+["What is Azure Batch?","A service for running large-scale parallel and high-performance computing (HPC) batch jobs efficiently in Azure.","compute"],
+["What is the difference between vertical and horizontal scaling?","Vertical scaling adds more resources (CPU/RAM) to an existing VM. Horizontal scaling adds more VMs to handle increased load.","compute"],
+["What is Azure Spring Apps?","A fully managed service for Spring Boot applications, handling infrastructure so developers focus on code.","compute"],
+["What is Azure Virtual Network (VNet)?","A fundamental building block of Azure networking, enabling secure communication between Azure resources, the internet, and on-premises networks.","network"],
+["What is a subnet in Azure?","A subdivision of a VNet that segments the network into smaller, more manageable sections with their own address ranges.","network"],
+["What is Azure VPN Gateway?","A service that sends encrypted traffic between your Azure virtual network and on-premises location over the public internet.","network"],
+["What is Azure ExpressRoute?","A service that lets you extend your on-premises networks into Azure over a private connection facilitated by a connectivity provider.","network"],
+["What is Azure DNS?","A hosting service for DNS domains that provides name resolution using Azure infrastructure.","network"],
+["What is Azure Load Balancer?","A service that distributes inbound traffic across multiple healthy VMs to improve availability and reliability.","network"],
+["What is Azure Application Gateway?","A web traffic load balancer with additional features like SSL termination, URL-based routing, and Web Application Firewall (WAF).","network"],
+["What is Azure Content Delivery Network (CDN)?","A distributed network of servers that delivers web content to users based on geographic location for low latency.","network"],
+["What is Azure Traffic Manager?","A DNS-based traffic load balancer that distributes traffic optimally to services globally, with high availability and responsiveness.","network"],
+["What is Network Security Group (NSG)?","A set of security rules that control inbound and outbound traffic to Azure resources within a VNet.","network"],
+["What is Azure Firewall?","A managed, cloud-based network security service that protects Azure VNet resources with high availability and unrestricted scalability.","network"],
+["What is Azure DDoS Protection?","A service that provides enhanced DDoS mitigation features to defend Azure applications against DDoS attacks.","network"],
+["What is Azure Blob Storage?","Object storage optimized for storing massive amounts of unstructured data such as text or binary data.","storage"],
+["What are Azure Blob Storage access tiers?","Hot (frequently accessed), Cool (infrequently accessed, stored 30+ days), Cold (rarely accessed, stored 90+ days), and Archive (rarely accessed, stored 180+ days).","storage"],
+["What is Azure Files?","A managed file share service accessible via SMB or NFS protocol, mountable by cloud or on-premises deployments.","storage"],
+["What is Azure Queue Storage?","A service for storing large numbers of messages accessible from anywhere via HTTP or HTTPS for asynchronous processing.","storage"],
+["What is Azure Table Storage?","A NoSQL key-attribute data store for structured, non-relational data.","storage"],
+["What is Azure Disk Storage?","Block-level storage volumes managed by Azure and used with Azure VMs, similar to a physical disk.","storage"],
+["What is Azure Storage redundancy?","Options for duplicating data to protect against failures: LRS, ZRS, GRS, GZRS and their read-access variants.","storage"],
+["What is Locally Redundant Storage (LRS)?","Replicates data 3 times within a single data center in the primary region.","storage"],
+["What is Zone-Redundant Storage (ZRS)?","Replicates data synchronously across 3 Azure availability zones in the primary region.","storage"],
+["What is Geo-Redundant Storage (GRS)?","Replicates data 3 times in the primary region (LRS) and 3 times in a secondary region (LRS).","storage"],
+["What is Azure Data Lake Storage?","A set of capabilities dedicated to big data analytics, built on Azure Blob Storage.","storage"],
+["What is Azure Migrate?","A centralized hub of tools for assessing and migrating on-premises servers, infrastructure, applications, and data to Azure.","storage"],
+["What is Azure Cosmos DB?","A globally distributed, multi-model database service supporting multiple APIs (SQL, MongoDB, Cassandra, Gremlin, Table).","storage"],
+["What is Azure SQL Database?","A fully managed PaaS database engine that handles upgrading, patching, backups, and monitoring without user involvement.","storage"],
+["What is Azure Database for PostgreSQL?","A fully managed relational database service based on the open-source PostgreSQL engine.","storage"],
+["What is Azure SQL Managed Instance?","A fully managed SQL Server Database Engine instance hosted in Azure, with near 100% compatibility with on-premises SQL Server.","storage"],
+["What is Microsoft Entra ID (formerly Azure Active Directory)?","A cloud-based identity and access management service that helps employees sign in and access resources.","security"],
+["What is authentication?","The process of verifying a user's identity — proving you are who you claim to be.","security"],
+["What is authorization?","The process of determining what an authenticated user is allowed to do.","security"],
+["What is Multi-Factor Authentication (MFA)?","A security process requiring users to provide two or more verification factors to gain access.","security"],
+["What is Conditional Access in Azure?","A tool that uses signals (user, location, device, application, risk) to automate access control decisions.","security"],
+["What is Role-Based Access Control (RBAC)?","An authorization system that provides fine-grained access management of Azure resources based on user roles.","security"],
+["What is the principle of least privilege?","Users should be given only the minimum levels of access needed to perform their job functions.","security"],
+["What is Azure Key Vault?","A service for securely storing and accessing secrets, keys, and certificates.","security"],
+["What is Microsoft Defender for Cloud?","A cloud security posture management (CSPM) and cloud workload protection platform (CWPP) that strengthens security posture and protects workloads.","security"],
+["What is Microsoft Sentinel?","A cloud-native Security Information and Event Management (SIEM) and Security Orchestration, Automation, and Response (SOAR) solution.","security"],
+["What is Zero Trust security model?","A security strategy based on 'never trust, always verify' — assume breach and verify every request.","security"],
+["What is defense in depth?","A layered security strategy that uses multiple controls across physical, identity, perimeter, network, compute, application, and data layers.","security"],
+["What is Azure Policy?","A service to create, assign, and manage policies that enforce rules over Azure resources to stay compliant.","security"],
+["What is Microsoft Purview?","A unified data governance service that helps manage and govern on-premises, multi-cloud, and SaaS data.","security"],
+["What is the Microsoft Trust Center?","A website providing information about security, privacy, and compliance practices for Microsoft cloud services.","security"],
+["What is a Sovereign Region in Azure?","Azure regions dedicated to specific geopolitical entities (e.g., Azure Government for US agencies) with strict data residency and compliance.","security"],
+["What is Azure Blueprints?","A service that enables defining a repeatable set of Azure resources that implements and adheres to standards, patterns, and requirements.","mgmt"],
+["What is the Azure Cost Management tool?","A suite of tools that help analyze, monitor, and optimize Microsoft Azure cloud spending.","mgmt"],
+["What is Azure Monitor?","A comprehensive solution for collecting, analyzing, and acting on telemetry from cloud and on-premises environments.","mgmt"],
+["What is Azure Advisor?","A personalized cloud consultant that analyzes your Azure configurations and usage and recommends solutions to optimize for reliability, security, performance, operational excellence, and cost.","mgmt"],
+["What is Azure Service Health?","A service providing personalized alerts and guidance when Azure service issues affect you, including planned maintenance.","mgmt"],
+["What is Azure Log Analytics?","A tool in the Azure portal used to edit and run log queries from data collected by Azure Monitor.","mgmt"],
+["What are Azure Monitor Alerts?","Automated notifications or actions triggered when monitored data meets defined conditions.","mgmt"],
+["What is Azure Application Insights?","An extensible Application Performance Management (APM) service for monitoring live web applications.","mgmt"],
+["What is a Service Level Agreement (SLA) in Azure?","A formal agreement between Microsoft and the customer that defines performance standards and uptime commitments.","mgmt"],
+["What does 99.9% SLA mean in practice?","Approximately 8.7 hours of allowed downtime per year, ~43.8 minutes per month.","mgmt"],
+["What does 99.99% SLA mean in practice?","Approximately 52.6 minutes of allowed downtime per year, ~4.4 minutes per month.","mgmt"],
+["How do you calculate composite SLA?","Multiply the SLAs of individual components (e.g., 99.9% × 99.9% = 99.8%).","mgmt"],
+["What are Azure Tags?","Name-value pairs applied to Azure resources for organizing, searching, managing, and billing tracking.","mgmt"],
+["What is Azure Cost Management + Billing?","A set of tools for monitoring, allocating, and optimizing Azure cloud costs.","mgmt"],
+["What is the Azure TCO (Total Cost of Ownership) Calculator?","A tool to estimate cost savings from migrating to Azure versus on-premises infrastructure.","mgmt"],
+["What is the Azure Pricing Calculator?","A tool to estimate the cost of Azure products and services.","pricing"],
+["What factors affect Azure VM pricing?","VM size, OS, region, number of instances, storage type, and licensing (BYOL).","pricing"],
+["What is Azure Reservations?","Advance purchase of 1 or 3 years of Azure resources (VMs, SQL, etc.) for significant discounts (up to 72%).","pricing"],
+["What is Azure Hybrid Benefit?","A licensing benefit allowing you to use your on-premises Windows Server or SQL Server licenses on Azure.","pricing"],
+["What is Azure Spot VMs?","VMs that use unused Azure capacity at deeply discounted prices (up to 90% off), but can be evicted with short notice.","pricing"],
+["What are Azure Free Services?","Certain Azure services offered free permanently or for 12 months, including a $200 credit for 30 days.","pricing"],
+["What is the difference between Azure Free and Azure Pay-As-You-Go?","Free tier has usage limits; Pay-As-You-Go charges per actual usage with no upfront commitment.","pricing"],
+["What is Azure Cost Alerts?","Notifications triggered when spending reaches or is forecast to reach defined thresholds.","pricing"],
+["What is a spending limit in Azure?","A cap on how much you can spend in a billing period, available for some subscription types (not enterprise).","pricing"],
+["What is Azure Dev/Test pricing?","Discounted pricing for development and testing workloads on Azure.","pricing"],
+["What is the Azure Marketplace?","An online store offering thousands of certified apps and services from Microsoft and third-party providers.","arch"],
+["What is Microsoft Entra External ID?","A solution for managing identities for customers and business partners outside your organization.","security"],
+["What is an Azure Tenant?","A dedicated and trusted instance of Microsoft Entra ID that is automatically created when an organization signs up for Azure.","security"],
+["What is Single Sign-On (SSO) in Azure?","The ability to sign in once and use that identity to access multiple applications and services.","security"],
+["What is Passwordless authentication in Azure?","Authentication methods that don't require a password: Windows Hello for Business, FIDO2 keys, or Microsoft Authenticator app.","security"],
+["What is Azure Self-Service Password Reset (SSPR)?","A feature allowing users to reset their own passwords without IT help desk involvement.","security"],
+["What is an Azure Managed Identity?","An identity in Microsoft Entra ID automatically managed by Azure, used by applications to authenticate to services.","security"],
+["What is the Microsoft Cloud Adoption Framework?","A collection of documentation, best practices, and tools designed to accelerate cloud adoption.","arch"],
+["What is the Microsoft Azure Well-Architected Framework?","A set of guiding tenets to build high-quality solutions on Azure: Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency.","arch"],
+["What is a Landing Zone in Azure?","A pre-configured, scalable Azure environment that follows best practices for security, governance, and compliance.","arch"],
+["What is Azure DevOps?","A set of developer services for planning, developing, delivering, and maintaining software.","arch"],
+["What is GitHub Actions for Azure?","A CI/CD platform integrated with GitHub that can deploy applications directly to Azure.","arch"],
+["What is Azure Logic Apps?","A cloud-based platform for automating workflows by integrating apps, data, services, and systems.","arch"],
+["What is Azure Event Grid?","A highly scalable, fully managed publish-subscribe message distribution service.","arch"],
+["What is Azure Service Bus?","An enterprise message broker with queues and publish-subscribe topics for decoupling applications.","arch"],
+["What is Azure Event Hubs?","A big data streaming platform and event ingestion service capable of ingesting millions of events per second.","arch"],
+["What is Azure API Management?","A hybrid, multi-cloud management platform for APIs across all environments.","arch"],
+["What is Azure Cognitive Services (AI Services)?","A collection of AI services and APIs for building intelligent applications using pre-built ML models.","arch"],
+["What is Azure Machine Learning?","A cloud service for accelerating and managing the machine learning project lifecycle.","arch"],
+["What is Azure OpenAI Service?","A service providing REST API access to OpenAI's powerful language models including GPT-4.","arch"],
+["What is the Azure AI Search?","An AI-powered information retrieval platform for building rich search experiences over private, heterogeneous content.","arch"],
+["What is Microsoft Power Platform?","A low-code platform for building business apps, automating workflows, and analyzing data (Power BI, Power Apps, Power Automate, Power Virtual Agents).","arch"],
+["What is Azure IoT Hub?","A managed service that acts as a central message hub for bi-directional communication between IoT applications and devices.","arch"],
+["What is Azure IoT Central?","A fully managed IoT SaaS solution that simplifies creating IoT solutions without expertise in cloud solution development.","arch"],
+["What is Azure Digital Twins?","A service that enables creation of a digital representation of real-world things, places, business processes, and people.","arch"],
+["What is Azure HDInsight?","A fully managed cloud service for open-source analytics such as Apache Hadoop, Spark, Hive, and Kafka.","arch"],
+["What is Azure Databricks?","An Apache Spark-based analytics platform optimized for Azure, for big data and machine learning.","arch"],
+["What is Azure Synapse Analytics?","An integrated analytics service that combines enterprise data warehousing and big data analytics.","arch"],
+["What is Azure Data Factory?","A cloud-based ETL and data integration service to create data-driven workflows for data movement and transformation.","arch"],
+["What is Azure Stream Analytics?","A real-time analytics and complex event-processing engine for analyzing and processing fast-moving streams of data.","arch"],
+["What is Azure Power BI Embedded?","An Azure service for embedding interactive Power BI analytics in applications.","arch"],
+["What is Azure Health Bot?","A service for healthcare organizations to build compliant, AI-powered health assistants.","arch"],
+["What is Azure Quantum?","A platform for running quantum computing programs on quantum hardware and simulators.","arch"],
+["What is Azure Lab Services?","A service for setting up and providing on-demand access to preconfigured environments (labs) for training, education, and testing.","arch"],
+["What is Azure Notification Hubs?","A scalable push notification engine for quickly sending messages to devices across platforms.","arch"],
+["What is Azure SignalR Service?","A fully managed real-time messaging service for pushing content updates to clients.","arch"],
+["What is Azure Cache for Redis?","A fully managed in-memory cache based on Redis for improving application performance.","arch"],
+["What is Azure Cognitive Search?","Now called Azure AI Search — an AI-powered cloud search service for mobile and web app development.","arch"],
+["What is Azure Maps?","A collection of geospatial services and SDKs that use fresh mapping data to provide geographic context to web and mobile applications.","arch"],
+["What is Azure Media Services?","A cloud-based platform for broadcasting live and on-demand video at scale.","arch"],
+["What is Compliance in Azure?","Azure offers 90+ compliance certifications (ISO, SOC, GDPR, HIPAA, FedRAMP, etc.) managed through Microsoft Trust Center.","security"],
+["What is GDPR and Azure's role?","GDPR is the EU regulation for data protection. Azure provides tools and services to help organizations achieve GDPR compliance.","security"],
+["What is ISO 27001 and Azure?","ISO 27001 is an international standard for information security. Azure is certified, ensuring security controls are in place.","security"],
+["What is FedRAMP and Azure?","FedRAMP (Federal Risk and Authorization Management Program) is a US government standard Azure Government has achieved.","security"],
+["What is HIPAA and Azure?","HIPAA governs healthcare data in the US. Azure provides HIPAA-compliant infrastructure for healthcare workloads.","security"],
+["What is the Azure Compliance Manager?","Now part of Microsoft Purview — a workflow-based risk assessment tool to manage compliance activities.","security"],
+["What is data sovereignty in Azure?","Ensuring data stays within specific geographic boundaries to comply with local laws and regulations.","security"],
+["What is Azure Information Protection (AIP)?","A cloud-based service that helps classify, label, and protect documents and emails.","security"],
+["What is Microsoft Defender for Identity?","A cloud-based security solution that uses on-premises Active Directory signals to detect threats.","security"],
+["What is Microsoft Defender for Endpoint?","An enterprise endpoint security platform to prevent, detect, investigate, and respond to advanced threats.","security"],
+["What is Microsoft Defender for Cloud Apps?","A Cloud Access Security Broker (CASB) that provides visibility into cloud apps, data, and activities.","security"],
+["What is Azure Dedicated Host?","A service that provides physical servers dedicated to a single customer for hosting Azure VMs.","compute"],
+["What is an Azure Availability Set?","A logical grouping of VMs that enables Azure to understand how your application is built to provide redundancy and availability.","compute"],
+["What are Fault Domains in Azure?","A logical group of hardware in a data center that shares a common power source and network switch.","compute"],
+["What are Update Domains in Azure?","A logical group of hardware that can undergo maintenance (updates) at the same time.","compute"],
+["What is Azure Container Registry (ACR)?","A managed, private Docker registry service based on the open-source Docker Registry.","compute"],
+["What is Azure Container Apps?","A serverless container service built on Kubernetes that handles scaling, patching, and orchestration automatically.","compute"],
+["What is Azure Service Fabric?","A distributed systems platform for packaging, deploying, and managing scalable microservices and containers.","compute"],
+["What is Azure Virtual Machine Image Builder?","A managed service to build customized VM images using PowerShell, Azure CLI, or REST API.","compute"],
+["What is an Azure Snapshot?","A read-only full copy of a managed disk, used for backup or creating new disks.","storage"],
+["What is Azure Backup?","A simple, secure, and cost-effective cloud solution to back up data and recover it from Azure.","mgmt"],
+["What is Azure Site Recovery?","A disaster recovery service that replicates workloads from a primary site to a secondary location.","mgmt"],
+["What is a Recovery Point Objective (RPO)?","The maximum acceptable amount of data loss measured in time — how old recovered data can be.","mgmt"],
+["What is a Recovery Time Objective (RTO)?","The maximum acceptable time to restore a system after a disaster.","mgmt"],
+["What is Azure Network Watcher?","A regional service that provides tools to monitor, diagnose, view metrics, and enable or disable logs for resources in an Azure VNet.","network"],
+["What is Azure Bastion?","A fully managed PaaS service that provides secure and seamless RDP and SSH access to VMs without exposing public IP addresses.","network"],
+["What is Azure Private Link?","Provides private connectivity from a VNet to Azure services, keeping traffic on the Microsoft network.","network"],
+["What is Azure Service Endpoint?","Provides secure and direct connectivity to Azure services over an optimized route over the Azure backbone network.","network"],
+["What is VNet Peering in Azure?","Seamlessly connecting two or more Virtual Networks in Azure, routing traffic between them using Microsoft backbone infrastructure.","network"],
+["What is User Defined Routing (UDR) in Azure?","Custom routes that override Azure's default system routes to control how traffic is routed within a subnet.","network"],
+["What is Azure Front Door?","A scalable and secure entry point for fast delivery of global web applications, with built-in CDN, WAF, and load balancing.","network"],
+["What is Web Application Firewall (WAF)?","A firewall that protects web applications from common exploits like SQL injection and cross-site scripting.","network"],
+["What is Azure Private DNS?","A DNS service for Azure VNets that doesn't require a custom DNS solution.","network"],
+["What is Point-to-Site VPN?","A connection from an individual computer to an Azure VNet, used by remote workers.","network"],
+["What is Site-to-Site VPN?","A connection between an on-premises VPN device and an Azure VPN Gateway over IPsec/IKE.","network"],
+["What is Azure Data Box?","A family of products for transferring large amounts of data to and from Azure when network transfer is not feasible.","storage"],
+["What is Azure Import/Export service?","A service to import large amounts of data to Azure Blob Storage and Azure Files using physical disk drives.","storage"],
+["What is Azure NetApp Files?","An enterprise-grade, high-performance file storage service powered by NetApp.","storage"],
+["What is immutable storage in Azure?","Azure Blob Storage feature that allows storing data in a WORM (Write Once, Read Many) state.","storage"],
+["What is Azure File Sync?","A service that enables centralization of file shares in Azure Files while keeping flexibility, performance, and compatibility of an on-premises file server.","storage"],
+["What is storage account access key?","A 512-bit key that grants full administrative access to a storage account, similar to a root password.","storage"],
+["What is Azure Shared Access Signature (SAS)?","A URI that grants restricted access rights to Azure storage resources for a specific time period.","storage"],
+["What is Azure Storage Explorer?","A free standalone app for managing Azure storage data on Windows, macOS, and Linux.","storage"],
+["What is Azure Policy Initiative?","A collection of Azure Policy definitions (policies) grouped together to achieve a singular overarching goal.","mgmt"],
+["What is Azure Resource Lock?","A setting that prevents accidental deletion or modification of resources — types are Read-only and Delete locks.","mgmt"],
+["What is a Read-only lock in Azure?","Prevents any changes to a resource; users can read the resource but cannot modify or delete it.","mgmt"],
+["What is a Delete lock in Azure?","Prevents deletion of a resource while still allowing it to be read and modified.","mgmt"],
+["What is Azure DevTest Labs?","A service for quickly creating environments in Azure while minimizing waste and controlling costs for testing.","mgmt"],
+["What is the Azure Mobile App?","An app for iOS and Android to monitor and manage Azure resources on the go.","mgmt"],
+["What is Azure Cost Budgets?","A feature in Azure Cost Management to set spending thresholds and receive alerts when they are reached.","mgmt"],
+["What is an Azure Spending Limit?","A feature to prevent spending beyond a set amount, available in certain subscription types.","pricing"],
+["What is Azure Pay-as-you-go pricing?","A pricing model where you pay only for what you use with no upfront commitment or long-term contract.","pricing"],
+["What is Azure Reserved Instances?","A billing discount applied when you commit to a 1-year or 3-year plan for a VM, SQL Database, or other service.","pricing"],
+["How much can Azure Reservations save?","Up to 72% compared to pay-as-you-go prices for eligible services.","pricing"],
+["What is the Azure Spot pricing model?","Allows use of unused Azure capacity at up to 90% savings, with the caveat that VMs can be evicted anytime.","pricing"],
+["What is the Azure Free Account?","An account that includes 12 months of popular free services, a $200 credit for 30 days, and 25+ always-free services.","pricing"],
+["What is Azure Enterprise Agreement (EA)?","A volume licensing agreement for large organizations offering consistent pricing, flexibility, and management for 3-year terms.","pricing"],
+["What is Azure CSP (Cloud Solution Provider)?","A program where Microsoft partners sell Azure services and manage billing directly with customers.","pricing"],
+["What is Azure TCO Calculator used for?","Estimating cost savings by comparing the cost of running workloads on-premises vs. on Azure.","pricing"],
+["What is egress cost in Azure?","Charges for data transferred out of Azure data centers to the internet or to other Azure regions.","pricing"],
+["Is inbound data transfer (ingress) free in Azure?","Yes, data transferred into Azure (ingress) is free of charge.","pricing"],
+["What is Azure Defender (now Defender for Cloud)?","A cloud workload protection platform providing advanced threat protection for Azure and hybrid workloads.","security"],
+["What is Microsoft Secure Score?","A measurement of an organization's security posture in Microsoft 365 and Azure, with recommendations to improve it.","security"],
+["What is Azure Security Benchmark?","A set of security recommendations and best practices from Microsoft for securing Azure workloads.","security"],
+["What is Azure Attestation?","A service for verifying the trustworthiness of a platform and the integrity of the binaries running inside it.","security"],
+["What is Azure Confidential Computing?","Azure capability that protects data while it is being processed (in-use), using hardware-based Trusted Execution Environments.","security"],
+["What is encryption at rest in Azure?","Encrypting data that is stored (not actively being used) to protect it from unauthorized access.","security"],
+["What is encryption in transit in Azure?","Encrypting data as it moves between locations using protocols like TLS/HTTPS.","security"],
+["What is Microsoft Entra Privileged Identity Management (PIM)?","A service for managing, controlling, and monitoring access to important resources, enforcing just-in-time privileged access.","security"],
+["What is an Azure AD B2C tenant?","A type of tenant for customer identity and access management (CIAM) for consumer-facing applications.","security"],
+["What is Azure Identity Protection?","A tool for automating detection and remediation of identity-based risks.","security"],
+["What is Azure Lighthouse?","A service enabling multi-tenant management, allowing MSPs to manage customers' Azure resources with greater automation.","mgmt"],
+["What is Azure Resource Graph?","A service for exploring Azure resources at scale using advanced queries.","mgmt"],
+["What is Azure Health Alerts?","Notifications from Azure Service Health about service outages, planned maintenance, and health advisories.","mgmt"],
+["What is Azure Activity Log?","A platform log providing insight into subscription-level events such as resource modifications or VM starts.","mgmt"],
+["What are Azure Metrics?","Numerical values that describe some aspect of a system at a particular time, collected at regular intervals.","mgmt"],
+["What is Azure Autoscale?","A feature of Azure Monitor that automatically scales the number of VM instances based on demand.","mgmt"],
+["What is an Action Group in Azure Monitor?","A collection of notification preferences and actions to trigger when an alert fires.","mgmt"],
+["What is the Azure Update Manager?","A unified service for managing and governing updates across VMs, on-premises, and multi-cloud environments.","mgmt"],
+["What is Azure Automation?","A cloud-based automation service for process automation, configuration management, update management, and shared capabilities.","mgmt"],
+["What is Desired State Configuration (DSC)?","An Azure Automation feature ensuring VMs remain configured the way you define using PowerShell scripts.","mgmt"],
+["What is Azure FinOps?","A cloud financial management discipline combining finance, technology, and business to optimize cloud spending.","pricing"],
+["What is a cost allocation tag strategy in Azure?","Using tags on resources to attribute costs to specific departments, projects, or environments for chargeback/showback.","pricing"],
+["What is Azure Budgets anomaly alert?","An alert triggered when spending patterns deviate significantly from expected levels.","pricing"],
+["What is the benefit of multi-region deployment in Azure?","Improved availability, reduced latency for users worldwide, and compliance with data residency requirements.","arch"],
+["What is the Azure Status page?","A global view of the health of all Azure services, available at status.azure.com.","mgmt"],
+["What is a VPN in context of Azure connectivity?","A virtual private network that creates an encrypted tunnel over the public internet between your network and Azure.","network"],
+["What is the maximum number of VMs in an Availability Set?","Up to 200 VMs can be placed in a single Availability Set.","compute"],
+["What are the default fault domains in an Availability Set?","By default, Availability Sets have 2 fault domains (up to 3 in some regions).","compute"],
+["What is the maximum number of update domains in an Availability Set?","Up to 20 update domains.","compute"],
+["What is Azure AD Connect?","A tool for synchronizing on-premises Active Directory with Microsoft Entra ID.","security"],
+["What is Federation in Azure AD?","A form of single sign-on where a federated domain validates credentials against on-premises AD FS.","security"],
+["What is B2B collaboration in Azure?","Microsoft Entra B2B allows inviting external guest users to collaborate using their own credentials.","security"],
+["What is Azure Cost Management scope?","The level (billing account, management group, subscription, resource group) at which you analyze costs.","pricing"],
+["What cloud model uses the physical hardware managed by a cloud provider?","Public cloud — the provider owns and operates the hardware, and customers share it securely.","cloud"],
+["Which cloud model offers the highest control over data and infrastructure?","Private cloud — all resources are dedicated to one organization.","cloud"],
+["What is the benefit of a hybrid cloud?","Flexibility to run workloads in the most appropriate environment and integrate on-premises with cloud.","cloud"],
+["What is OpEx advantage in cloud?","No upfront costs; you pay for what you use, making costs predictable and scalable.","cloud"],
+["What is the main benefit of economies of scale in cloud?","Cloud providers can offer lower per-unit costs because they buy in bulk and pass savings to customers.","cloud"],
+["What does 'geo-redundancy' protect against?","Regional disasters — data is copied to a geographically separate secondary region.","cloud"],
+["How does cloud computing improve time to market?","Resources can be provisioned in minutes rather than weeks or months required for physical hardware.","cloud"],
+["What is the Azure SLA for a single-instance VM with Premium SSD?","99.9% SLA.","mgmt"],
+["What is the Azure SLA for VMs across two or more Availability Zones?","99.99% SLA.","mgmt"],
+["What is the Azure SLA for VMs across two or more instances in the same Availability Set?","99.95% SLA.","mgmt"],
+["What is the Azure SLA for Azure Blob Storage with GRS?","99.9% availability SLA for read requests.","mgmt"],
+["What is the Azure SLA for Azure SQL Database?","99.99% SLA.","mgmt"],
+["What happens if Azure misses the SLA?","Customers may receive service credits as compensation, applied to their next bill.","mgmt"],
+["What is 'trust but verify' vs 'zero trust'?","Traditional 'trust but verify' assumes internal network is safe; Zero Trust assumes breach and verifies every request regardless of location.","security"],
+["What are the three pillars of Zero Trust?","Verify explicitly, use least privileged access, and assume breach.","security"],
+["What is an Azure Service Principal?","An identity created for automated tools, applications, and services to access Azure resources.","security"],
+["What is Azure AD Application Registration?","Registering an application in Azure AD to enable it to authenticate users and call APIs.","security"],
+["What is Azure AD Enterprise Application?","An instance of an application in your Azure AD tenant, enabling SSO and user provisioning.","security"],
+["What is the difference between Owner, Contributor, and Reader roles in Azure RBAC?","Owner: full access + can grant access. Contributor: full access but cannot grant access. Reader: view only.","security"],
+["What is a custom RBAC role in Azure?","A user-defined role that specifies exact allowed and denied actions for more granular access control.","security"],
+["What is Azure Policy vs RBAC?","RBAC controls who can do what on resources. Azure Policy controls what properties resources must have.","security"],
+["What is the difference between Azure Policy Audit and Deny effects?","Audit logs non-compliant resources without blocking creation. Deny prevents creation of non-compliant resources.","security"],
+["What is Azure Sovereign Cloud?","Isolated instances of Azure for governments (Azure Government US, Azure China 21Vianet, Azure Germany).","security"],
+["What is the Azure China cloud?","A physically separated instance of Azure operated by 21Vianet in China to comply with Chinese regulations.","security"],
+["What is Azure Government?","A cloud environment specifically built for US government agencies with FedRAMP High and DoD IL5 compliance.","security"],
+["What is the Microsoft Privacy Statement?","A document explaining what personal data Microsoft collects, how it uses it, and your privacy rights.","security"],
+["What are Online Service Terms (OST)?","The legal agreement detailing Microsoft's commitments to customers regarding data processing and security.","security"],
+["What is the Data Protection Addendum (DPA)?","A document specifying Microsoft's obligations for processing personal data on behalf of customers.","security"],
+["What are the five pillars of the Well-Architected Framework?","Reliability, Security, Cost Optimization, Operational Excellence, and Performance Efficiency.","arch"],
+["What does Operational Excellence mean in the Well-Architected Framework?","Running and monitoring systems to deliver business value and continually improve supporting processes.","arch"],
+["What does Performance Efficiency mean in the Well-Architected Framework?","Using IT and computing resources efficiently and scaling to meet demand.","arch"],
+["What is Azure Resource Manager lock hierarchy?","Locks at parent scopes (management group, subscription, resource group) are inherited by child resources.","mgmt"],
+["Which Azure service helps visualize resource dependencies?","Azure Resource Graph and Azure Monitor can both help visualize resources and dependencies.","mgmt"],
+["What is Azure Cost Anomaly Detection?","An AI-powered feature in Azure Cost Management that automatically detects unusual spending patterns.","mgmt"],
+["What is Azure Advisor Cost recommendation?","Azure Advisor identifies underutilized resources and suggests right-sizing or shutdown to save money.","mgmt"],
+["What is Azure Advisor Reliability recommendation?","Suggestions to improve the reliability of applications, such as configuring backup or using redundancy.","mgmt"],
+["What is Azure Advisor Security recommendation?","Security best practices from Defender for Cloud surfaced in Azure Advisor.","mgmt"],
+["What is Azure Advisor Operational Excellence recommendation?","Suggestions to improve deployment processes, subscriptions, and resource health.","mgmt"],
+["What is Azure Advisor Performance recommendation?","Tips for improving the speed and responsiveness of applications.","mgmt"],
+["What is a blob container in Azure?","A logical grouping of blobs within a storage account, similar to a directory.","storage"],
+["What are the three types of blobs in Azure Blob Storage?","Block blobs (text/binary data), Append blobs (log files), and Page blobs (random read/write, used for VHDs).","storage"],
+["What is lifecycle management in Azure Blob Storage?","Policies that automatically transition blobs between access tiers or delete them based on age.","storage"],
+["What is Azure Files vs Azure Blob Storage?","Azure Files provides a SMB/NFS file share (like a network drive). Azure Blob is object storage for unstructured data.","storage"],
+["What is soft delete in Azure Storage?","A feature that retains deleted blobs or files for a specified period, allowing recovery.","storage"],
+["What is Azure Defender for Storage?","A layer of security intelligence for detecting unusual and potentially harmful attempts to access or exploit storage accounts.","security"],
+["What is Azure Database Migration Service?","A service to migrate databases to Azure with minimal downtime.","storage"],
+["What is Azure SQL Edge?","An AI-enabled relational database engine optimized for IoT and edge computing environments.","storage"],
+["What is the difference between Azure Table Storage and Azure Cosmos DB Table API?","Both store NoSQL key-value data, but Cosmos DB provides global distribution, guaranteed SLA, and lower latency.","storage"],
+["What is Azure Cosmos DB free tier?","Provides the first 1,000 RU/s and 25 GB of storage free per month.","storage"],
+["What is throughput provisioning in Cosmos DB?","Allocating Request Units per second (RU/s) to guarantee performance for database operations.","storage"],
+["What is the Azure Database for MySQL?","A fully managed MySQL database service with built-in high availability and security.","storage"],
+["What is Azure Cache for Redis used for?","Improving application performance by storing frequently accessed data in memory for fast retrieval.","storage"],
+["What is Azure Cognitive Services Translator?","An AI service for real-time text translation across 100+ languages.","arch"],
+["What is Azure Form Recognizer (now Document Intelligence)?","An AI service for extracting text, key-value pairs, and tables from documents.","arch"],
+["What is Azure Computer Vision?","An AI service for analyzing the content of images, including object detection, OCR, and image description.","arch"],
+["What is Azure Custom Vision?","A service for building and deploying custom image classification models without deep ML expertise.","arch"],
+["What is Azure Speech Service?","A service providing speech-to-text, text-to-speech, and speech translation capabilities.","arch"],
+["What is Azure Language Understanding (LUIS)?","An ML-based service for building natural language into apps, bots, and IoT devices.","arch"],
+["What is Azure Bot Service?","A managed platform for developing, publishing, and managing bots across channels.","arch"],
+["What is Azure Anomaly Detector?","An AI service for detecting anomalies in time-series data.","arch"],
+["What is Azure Personalizer?","An AI service enabling personalized, relevant experiences for users in real time.","arch"],
+["What is Azure Content Moderator?","An AI service for detecting potentially offensive or unwanted content in text, images, and videos.","arch"],
+["What is Azure DevOps Repos?","A Git repository hosting service within Azure DevOps for source code management.","arch"],
+["What is Azure DevOps Pipelines?","A CI/CD service within Azure DevOps that automatically builds, tests, and deploys code.","arch"],
+["What is Azure DevOps Boards?","A work tracking service with Kanban boards, backlogs, and sprint planning.","arch"],
+["What is Azure DevOps Test Plans?","A service for manual and exploratory testing within Azure DevOps.","arch"],
+["What is Azure DevOps Artifacts?","A package management service supporting Maven, npm, NuGet, Python, and Universal packages.","arch"],
+["What is the difference between Azure ExpressRoute and VPN Gateway?","ExpressRoute is a private, dedicated connection; VPN Gateway uses encrypted public internet. ExpressRoute is more reliable and faster but more expensive.","network"],
+["What is Azure ExpressRoute Global Reach?","Allows on-premises networks connected to ExpressRoute to communicate with each other through the Microsoft backbone.","network"],
+["What is Azure Virtual WAN?","A networking service that brings many networking, security, and routing functionalities together in a single operational interface.","network"],
+["What is Azure Route Server?","A service to simplify dynamic routing between network virtual appliances (NVAs) and virtual networks.","network"],
+["What is Azure NAT Gateway?","A fully managed, highly resilient Network Address Translation service for outbound internet connectivity from a VNet.","network"],
+["What is Azure Peering Service?","A networking service for enhancing connectivity to Microsoft cloud services over the internet.","network"],
+["What is a BGP in Azure networking?","Border Gateway Protocol used to exchange routing information between Azure and on-premises or ISP networks.","network"],
+["What is the maximum throughput of Azure VPN Gateway?","Depends on the SKU — from 100 Mbps (Basic) up to 10 Gbps (VpnGw5).","network"],
+["What is Azure ExpressRoute bandwidth options?","From 50 Mbps to 100 Gbps depending on the circuit size and provider.","network"],
+["Which Azure service provides DNS name resolution within a VNet?","Azure Private DNS Zones or Azure-provided DNS (168.63.129.16).","network"],
+["What is the purpose of the Azure IP Addresses documentation?","It lists all public IP ranges used by Azure services, needed for firewall rules.","network"],
+["What is Azure Public IP address?","An IP address accessible from the internet, assigned to Azure resources for external connectivity.","network"],
+["What is Azure Private IP address?","An IP address within a VNet's address space, not routable on the internet, for internal communication.","network"],
+["What is CIDR notation in Azure networking?","A method for specifying IP address ranges, e.g., 10.0.0.0/24 represents 256 addresses.","network"],
+["What is the purpose of Azure Diagnostics settings?","To configure where monitoring data (logs and metrics) is sent — Log Analytics, Event Hubs, or Storage.","mgmt"],
+["What is Azure Workbooks?","Interactive reports and dashboards within Azure Monitor for visualizing monitoring data.","mgmt"],
+["What is Azure Monitor Insights?","Curated monitoring experiences for specific Azure services (VM Insights, Container Insights, etc.).","mgmt"],
+["What is Kusto Query Language (KQL)?","The query language used in Azure Log Analytics and other Azure data services to analyze log data.","mgmt"],
+["What is the difference between Azure Monitor and Azure Service Health?","Azure Monitor monitors your resources' performance and health. Azure Service Health monitors the health of Azure's platform.","mgmt"],
+["What is Azure Planned Maintenance notification?","A Service Health notification informing customers about upcoming maintenance that may affect their services.","mgmt"],
+["What is Azure Service Incidents vs Planned Maintenance?","Service Incidents are unexpected outages; Planned Maintenance is scheduled updates with advance notice.","mgmt"],
+["What is a resource provider in Azure?","A service that supplies Azure resources (e.g., Microsoft.Compute for VMs, Microsoft.Storage for storage accounts).","arch"],
+["What is the Azure Subscription limit?","Each Azure subscription has default and maximum limits (quotas) per resource type per region.","arch"],
+["What is the difference between a subscription and a resource group?","A subscription is the billing boundary; a resource group is an organizational container within a subscription.","arch"],
+["What is Azure Cost Management access control?","Managed via RBAC roles like Cost Management Reader, Cost Management Contributor, and Billing Reader.","pricing"],
+["What is a billing account in Azure?","The top-level entity that represents a contract with Microsoft for Azure services and associated billing.","pricing"],
+["What is an invoice section in Azure billing?","A subdivision within a billing profile used to organize costs on an invoice.","pricing"],
+["What is a billing profile in Azure?","An entity within a billing account with its own invoices and payment methods.","pricing"],
+["What is the relationship between management groups and subscriptions?","Management groups contain subscriptions and provide governance over them; one subscription can only be in one management group.","arch"],
+["What is the maximum depth of management group hierarchy?","6 levels of management groups below the root (not counting the root and subscription level).","arch"],
+["How many management groups can a subscription be in?","Exactly one — a subscription can only be in one management group at a time.","arch"],
+["What resource types support Azure Tags?","Most Azure resource types support tags, but some (like classic resources) have limitations.","mgmt"],
+["What is the maximum number of tags per resource in Azure?","50 tags per resource or resource group.","mgmt"],
+["What is tag inheritance in Azure?","Tags on resource groups are not automatically inherited by resources within them (unlike policies/locks).","mgmt"],
+["What is Azure Policy compliance dashboard?","A view in the Azure portal showing the overall compliance state of resources against assigned policies.","mgmt"],
+["What are built-in Azure Policy definitions?","Pre-defined policies provided by Microsoft for common governance scenarios (e.g., require HTTPS, allowed VM sizes).","mgmt"],
+["What is the Cloud Shell storage requirement?","Azure Cloud Shell requires an Azure Files share to persist files between sessions.","mgmt"],
+["What is the difference between Azure CLI and Azure PowerShell?","Azure CLI uses Bash-style syntax; Azure PowerShell uses PowerShell cmdlets — both achieve the same management tasks.","mgmt"],
+["What is Infrastructure as Code (IaC) in Azure?","Defining and deploying infrastructure through code/configuration files (ARM templates, Bicep, Terraform) rather than manual processes.","arch"],
+["What is idempotency in ARM templates?","Deploying the same ARM template multiple times produces the same result — safe to re-deploy.","arch"],
+["What are Azure Quickstart Templates?","A library of ARM templates contributed by the community and Microsoft for common Azure scenarios.","arch"],
+["What is the Azure Well-Architected Review?","An assessment tool that evaluates your architecture against the five pillars of the Well-Architected Framework.","arch"],
+["What is Azure Migrate assessment?","A process that evaluates on-premises servers for migration readiness, sizing, and cost estimation.","arch"],
+["What Azure service helps track regulatory compliance?","Microsoft Purview Compliance Manager.","security"],
+["What is Microsoft Defender for Containers?","Security solution for containerized environments including AKS, providing vulnerability assessment and threat detection.","security"],
+["What is Azure Sphere?","An end-to-end IoT security solution including a custom chip, OS, and cloud service for IoT device security.","security"],
+["What is Azure RTOS?","A real-time operating system for microcontrollers used in IoT scenarios, part of the Azure IoT ecosystem.","arch"],
+["What is Microsoft Entra Verified ID?","A decentralized identity verification service enabling organizations to issue and verify digital credentials.","security"],
+["What is Microsoft Entra Permissions Management?","A Cloud Infrastructure Entitlement Management (CIEM) solution for managing permissions across multi-cloud environments.","security"],
+["What is Microsoft Entra Workload Identities?","A service for securing identities used by applications and services (workloads), not human users.","security"],
+["What does Azure guarantee with SLA credits?","Financial compensation (bill credits) when service availability falls below guaranteed SLA levels.","mgmt"],
+["What is the Azure Free Services always-free tier?","25+ services always free including Azure Functions (1M executions/month), Azure Blob Storage (5 GB LRS), and Azure SQL Database (250 GB).","pricing"],
+["What is Microsoft's commitment under the EU Data Boundary?","Microsoft's commitment to store and process EU customer data within the EU.","security"],
+["What is Azure Sovereign Cloud for Germany?","Azure Germany, operated by a data trustee (T-Systems), though it has been largely succeeded by standard Azure regions in Germany.","security"],
+["What is the difference between Azure Hot and Cool blob tiers in terms of cost?","Hot has higher storage cost but lower access cost. Cool has lower storage cost but higher access and retrieval cost.","storage"],
+["What is the Archive tier minimum storage duration?","180 days — blobs deleted before this period incur an early deletion fee.","storage"],
+["What is rehydration in Azure Blob Storage?","The process of moving a blob from the Archive tier to Hot or Cool so it can be accessed.","storage"],
+["What is Azure Elastic SAN?","A cloud-native storage area network (SAN) solution for Azure, providing enterprise SAN capabilities.","storage"],
+["What is the maximum storage account capacity in Azure?","Up to 5 PiB (pebibytes) per storage account.","storage"],
+["What is Azure Premium Blob Storage?","A performance tier for Blob storage optimized for high transaction rates and low consistent latency.","storage"],
+["What is Azure Ultra Disk?","A storage option providing high throughput, high IOPS, and low latency for IO-intensive workloads like SAP HANA.","storage"],
+["What is Azure Managed Disk?","A managed storage volume for Azure VMs — Microsoft manages the storage account and you manage the disk.","storage"],
+["What is the difference between Standard HDD, Standard SSD, and Premium SSD?","Standard HDD: cheapest, for backups. Standard SSD: moderate performance, web servers. Premium SSD: high performance, production workloads.","storage"],
+["What is Azure Trusted Launch?","A security feature for Azure Generation 2 VMs providing secure boot and vTPM to protect against bootkits and rootkits.","security"],
+["What is Azure Generation 2 VM?","A VM type supporting UEFI-based boot architecture, larger OS disk sizes, and modern security features.","compute"],
+["What is Azure Compute Gallery?","A service for storing, managing, and sharing VM images and application packages across subscriptions and regions.","compute"],
+["What is the Azure Spot VM eviction policy?","Either Deallocate (VM is stopped and deallocated) or Delete (VM and disks are deleted) when evicted.","compute"],
+["What is Azure VM SSD encryption?","Azure Disk Encryption (using BitLocker or DM-Crypt) or Server-Side Encryption (SSE) with platform or customer-managed keys.","compute"],
+["What is Azure Proximity Placement Group?","A logical grouping ensuring Azure resources are physically located close to each other to minimize latency.","compute"],
+["What is the difference between Azure Container Instances and AKS?","ACI is for simple, single-container workloads without orchestration. AKS is for complex, multi-container apps needing orchestration.","compute"],
+["What are node pools in AKS?","Groups of nodes with the same configuration within an AKS cluster, allowing different VM sizes per workload type.","compute"],
+["What is Azure Functions Consumption plan?","A serverless hosting plan where you pay per execution and automatic scaling is managed for you.","compute"],
+["What is Azure Functions Premium plan?","A hosting plan with pre-warmed instances (no cold start), VNet integration, and more powerful instances.","compute"],
+["What is a cold start in serverless?","The latency experienced when a serverless function is invoked for the first time or after being idle, due to initialization time.","compute"],
+["What is the Durable Functions extension?","An extension of Azure Functions for writing stateful functions in a serverless environment.","compute"],
+["What is Azure Spring Apps consumption tier?","A serverless-style hosting for Spring Boot apps that automatically scales to zero.","compute"],
+["What is the maximum execution timeout for Azure Functions Consumption plan?","10 minutes (600 seconds) by default, extendable to 60 minutes.","compute"],
+["What is Azure API Apps?","A feature of Azure App Service for building, hosting, and consuming APIs in the cloud.","compute"],
+["What is Azure WebJobs?","A feature of Azure App Service to run background tasks (programs or scripts) in the same context as a web app.","compute"],
+["What is deployment slot in Azure App Service?","A live app with its own hostname, allowing staging, testing, and zero-downtime swap to production.","compute"],
+["What is Auto-Heal in Azure App Service?","Automatically remediate unhealthy app instances based on rules (request count, slow requests, memory limit, etc.).","compute"],
+["What is Azure App Service Environment (ASE)?","A fully isolated and dedicated environment for securely running Azure App Service apps at high scale.","compute"],
+["What is the difference between Standard and Premium App Service Plans?","Premium adds VNet integration, private endpoints, and more instances. Standard is for most production workloads.","compute"],
+["What is the Azure App Service Free tier?","A free shared hosting plan with limited CPU minutes and no SLA, suitable for development only.","compute"]
+];
+
+const PERPAGE=30;
+let page=1;
+let openSet=new Set();
+
+function getTag(cat){
+  const map={cloud:'t-cloud',arch:'t-arch',compute:'t-compute',network:'t-network',storage:'t-storage',security:'t-security',mgmt:'t-mgmt',pricing:'t-pricing'};
+  const label={cloud:'Cloud Concepts',arch:'Architecture',compute:'Compute',network:'Networking',storage:'Storage',security:'Security',mgmt:'Management',pricing:'Pricing'};
+  return `<span class="tag ${map[cat]||'t-arch'}">${label[cat]||cat}</span>`;
+}
+
+function filtered(){
+  const q=(document.getElementById('search').value||'').toLowerCase();
+  const f=(document.getElementById('filter').value||'').toLowerCase();
+  return QA.filter(([question,answer,cat])=>{
+    const matchCat=!f||cat===f;
+    const matchQ=!q||question.toLowerCase().includes(q)||answer.toLowerCase().includes(q);
+    return matchCat&&matchQ;
+  });
+}
+
+function render(){
+  const data=filtered();
+  const total=data.length;
+  const pages=Math.max(1,Math.ceil(total/PERPAGE));
+  if(page>pages)page=1;
+  const start=(page-1)*PERPAGE;
+  const slice=data.slice(start,start+PERPAGE);
+
+  document.getElementById('st-total').textContent=QA.length;
+  document.getElementById('st-show').textContent=total;
+  document.getElementById('st-page').textContent=page+' / '+pages;
+  document.getElementById('pg-info').textContent='Page '+page+' of '+pages;
+
+  const list=document.getElementById('list');
+  list.innerHTML='';
+  slice.forEach(([q,a,cat],i)=>{
+    const idx=start+i;
+    const open=openSet.has(idx);
+    const item=document.createElement('div');
+    item.className='qa-item';
+    item.innerHTML=`<div class="qa-q" onclick="toggle(${idx})"><span class="qa-num">${idx+1}</span><span style="flex:1">${q}</span>${getTag(cat)}<span class="qa-toggle">${open?'▲ hide':'▼ show'}</span></div>${open?`<div class="qa-a">${a}</div>`:''}`;
+    list.appendChild(item);
+  });
+}
+
+function toggle(idx){
+  if(openSet.has(idx))openSet.delete(idx);
+  else openSet.add(idx);
+  render();
+}
+
+function pg(dir){
+  const data=filtered();
+  const pages=Math.max(1,Math.ceil(data.length/PERPAGE));
+  page=Math.max(1,Math.min(pages,page+dir));
+  window.scrollTo(0,0);
+  render();
+}
+
+function expandAll(){
+  const data=filtered();
+  const start=(page-1)*PERPAGE;
+  data.slice(start,start+PERPAGE).forEach((_,i)=>openSet.add(start+i));
+  render();
+}
+
+function collapseAll(){
+  openSet.clear();
+  render();
+}
+
+render();
+</script>
